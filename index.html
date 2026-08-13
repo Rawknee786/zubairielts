@@ -169,16 +169,38 @@ footer{background:#111827;color:#d1d5db;padding:35px 20px}.footerin{max-width:11
 </section>
 
 <section id="mock" class="section">
-<h2 class="section-title">⏱️ Mini Mock Test</h2><p class="sub">Answer 5 questions. This is a practice tool, not an official IELTS score calculator.</p>
-<div class="card">
-<form id="quizForm">
-<div class="question"><b>1. “Quarter past six” means:</b><label><input type="radio" name="q1" value="0"> 6:45</label><label><input type="radio" name="q1" value="1"> 6:15</label></div>
-<div class="question"><b>2. Which word is closest to “rapid”?</b><label><input type="radio" name="q2" value="1"> fast</label><label><input type="radio" name="q2" value="0"> careful</label></div>
-<div class="question"><b>3. Choose the correct sentence:</b><label><input type="radio" name="q3" value="1"> She has lived here for five years.</label><label><input type="radio" name="q3" value="0"> She have lived here for five years.</label></div>
-<div class="question"><b>4. A strong Task 2 introduction should:</b><label><input type="radio" name="q4" value="1"> Introduce the topic and show your position.</label><label><input type="radio" name="q4" value="0"> Copy the question word for word.</label></div>
-<div class="question"><b>5. In Speaking, you should generally:</b><label><input type="radio" name="q5" value="1"> Develop answers with reasons and examples.</label><label><input type="radio" name="q5" value="0"> Give only one-word answers.</label></div>
-<button type="button" class="btn primary" style="margin-top:15px" onclick="submitQuiz()">Submit Mini Test</button>
-</form><div id="quizResult" class="result"></div></div>
+    <h2 class="section-title">🎯 IELTS Mock Test</h2>
+    <p class="sub">
+        Choose your level and start a full mock test.
+        This is a practice tool and not an official IELTS band score.
+    </p>
+
+    <div class="card" style="text-align:center;">
+        <h3>Select Your Level</h3>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px;">
+
+            <button class="btn primary" onclick="startLevel('easy')">
+                🟢 Easy
+            </button>
+
+            <button class="btn" onclick="startLevel('intermediate')">
+                🔵 Intermediate
+            </button>
+
+            <button class="btn dark" onclick="startLevel('medium')">
+                🟡 Medium
+            </button>
+
+            <button class="btn" style="background:#dc2626;color:white;"
+                onclick="startLevel('hard')">
+                🔴 Hard
+            </button>
+
+        </div>
+
+        <div id="selectedLevel" style="margin-top:20px;font-weight:bold;"></div>
+    </div>
 </section>
 
 <section class="section">
@@ -193,8 +215,31 @@ footer{background:#111827;color:#d1d5db;padding:35px 20px}.footerin{max-width:11
 const KEY='ieltsMasteryHub_v1';
 let data=JSON.parse(localStorage.getItem(KEY)||'{"plan":[],"quiz":0,"words":[],"writing":0}');
 function save(){localStorage.setItem(KEY,JSON.stringify(data));updateStats()}
-function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});} 
+let selectedLevel = '';
 
+function startLevel(level){
+    selectedLevel = level;
+
+    const levelBox = document.getElementById('levelBox');
+    const levelTitle = document.getElementById('levelTitle');
+
+    levelBox.style.display = 'block';
+
+    const names = {
+        easy: '🟢 Easy Level',
+        intermediate: '🔵 Intermediate Level',
+        medium: '🟡 Medium Level',
+        hard: '🔴 Hard Level'
+    };
+
+    levelTitle.textContent = names[level] || 'IELTS Mock Test';
+
+    levelBox.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
 const days=[
 ['Day 1','Reading','1 passage + vocabulary'],['Day 2','Listening','1 section + review'],
 ['Day 3','Writing','Task 2 essay'],['Day 4','Speaking','Part 1 + cue card'],
