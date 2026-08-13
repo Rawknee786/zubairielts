@@ -70,7 +70,7 @@ footer{background:#111827;color:#d1d5db;padding:35px 20px}.footerin{max-width:11
   <h1>Practice smarter.<br>Speak with confidence.</h1>
   <p>A complete student practice hub for Reading, Listening, Writing, Speaking, Grammar, Vocabulary, mock tests and daily preparation.</p>
   <div class="actions">
-    <button class="btn primary" onclick="go('mock')">Start Mock Test</button>
+    <button class="btn primary" onclick="openMockTest()">Start Mock Test</button>
     <button class="btn" onclick="go('skills')">Explore Practice</button>
     <button class="btn dark" onclick="shareSite()">Share Website</button>
   </div>
@@ -207,6 +207,116 @@ footer{background:#111827;color:#d1d5db;padding:35px 20px}.footerin{max-width:11
 <h2 class="section-title">Share Your IELTS Hub</h2><p class="sub">The website is a single HTML file, so you can upload it to a static hosting service and share the resulting public link.</p>
 <div class="sharebox"><b>Created by Mohd Zubair Khan</b><p>Email: <a href="mailto:mohdzk7860@gmail.com" style="color:#fff">mohdzk7860@gmail.com</a></p><button class="btn primary" style="margin-top:10px" onclick="shareSite()">Share / Copy Link</button><p id="shareStatus" class="tiny" style="margin-top:8px"></p></div>
 </section>
+<div id="mockModal" style="
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:#f5f7fb;
+overflow:auto;
+">
+
+    <div style="
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    ">
+
+        <div style="
+        background:#111827;
+        color:white;
+        padding:15px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:15px;
+        position:sticky;
+        top:0;
+        z-index:2;
+        ">
+
+            <div>
+                <b>🎯 Zubair IELTS Mock Test</b>
+                <div id="modalLevel" style="font-size:13px;color:#d1d5db;">
+                    Choose your level
+                </div>
+            </div>
+
+            <div id="modalTimer" style="
+            font-size:24px;
+            font-weight:900;
+            ">
+                30:00
+            </div>
+
+            <button
+            onclick="closeMockTest()"
+            style="
+            background:#374151;
+            color:white;
+            padding:9px 14px;
+            border-radius:8px;
+            ">
+                ✕ Exit
+            </button>
+
+        </div>
+
+        <div style="
+        max-width:900px;
+        width:100%;
+        margin:auto;
+        padding:30px 20px;
+        ">
+
+            <div id="modalContent">
+
+                <div style="text-align:center">
+
+                    <h2>Choose Your Level</h2>
+
+                    <p style="color:#667085;margin:10px 0 25px;">
+                        Select a difficulty level to begin your practice test.
+                    </p>
+
+                    <div style="
+                    display:flex;
+                    gap:12px;
+                    justify-content:center;
+                    flex-wrap:wrap;
+                    ">
+
+                        <button class="btn primary"
+                        onclick="startLevel('easy')">
+                        🟢 Easy
+                        </button>
+
+                        <button class="btn"
+                        onclick="startLevel('intermediate')">
+                        🔵 Intermediate
+                        </button>
+
+                        <button class="btn"
+                        onclick="startLevel('medium')">
+                        🟡 Medium
+                        </button>
+
+                        <button class="btn dark"
+                        onclick="startLevel('hard')">
+                        🔴 Hard
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>  
 </main>
 
 <footer><div class="footerin"><div><b>Zubair IELTS</b><br>Practice • Improve • Achieve</div><div>Created by <b>Mohd Zubair Khan</b><br>mohdzk7860@gmail.com</div></div></footer>
@@ -235,10 +345,15 @@ function startLevel(level){
 
     levelTitle.textContent = names[level] || 'IELTS Mock Test';
 
-    levelBox.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
+}
+function openMockTest(){
+    document.getElementById('mockModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMockTest(){
+    document.getElementById('mockModal').style.display = 'none';
+    document.body.style.overflow = '';
 }
 const days=[
 ['Day 1','Reading','1 passage + vocabulary'],['Day 2','Listening','1 section + review'],
